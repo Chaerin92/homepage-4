@@ -1,0 +1,60 @@
+<%- include('../partials/head') %>
+<h2>메모 목록</h2>
+<form action="/notes" method="get" style="margin-bottom: 12px">
+  <input
+    type="text"
+    name="q"
+    placeholder="제목 또는 내용 검색"
+    value="<%= typeof q !== 'undefined' ? q : '' %>"
+  />
+  <label style="margin-left:8px">
+    페이지당
+    <select name="limit" onchange="this.form.submit()">
+      <option value="5" <%= Number(limit) === 5 ? 'selected' : '' %>>5</option>
+      <option value="10" <%= Number(limit) === 10 ? 'selected' : '' %>>10</option>
+      <option value="20" <%= Number(limit) === 20 ? 'selected' : '' %>>20</option>
+      <option value="50" <%= Number(limit) === 50 ? 'selected' : '' %>>50</option>
+    </select>
+  </label>
+  <button type="submit" style="margin-left:8px">검색</button>
+  <% if (q) { %>
+  <a href="/notes" style="margin-left: 8px">전체보기</a>
+  <% } %>
+  
+</form>
+<ul>
+  <% if (notes.length === 0) { %>
+  <li><%= q ? '검색 결과가 없습니다.' : '메모가 없습니다.' %></li>
+  <% } %> <% notes.forEach(n => { %>
+  <li>
+    <a href="/notes/<%= n.id %>"><%= n.title %></a>
+    <a href="/notes/<%= n.id %>/edit" style="margin-left: 8px">수정</a>
+    <form
+      action="/notes/<%= n.id %>/delete"
+      method="post"
+      style="display: inline"
+    >
+      <button type="submit">삭제</button>
+    </form>
+  </li>
+  <% }) %>
+</ul>
+<div class="pagination" style="margin-top:12px">
+  <span>
+    총 <strong><%= total %></strong>개 · 페이지 <strong><%= page %></strong>/<%= totalPages %>
+  </span>
+  <div style="display:inline-block; margin-left:12px">
+    <% if (hasPrev) { %>
+      <a href="/notes?q=<%= encodeURIComponent(q || '') %>&limit=<%= limit %>&page=<%= page - 1 %>">이전</a>
+    <% } else { %>
+      <span style="color:#888">이전</span>
+    <% } %>
+    <span style="margin:0 8px">|</span>
+    <% if (hasNext) { %>
+      <a href="/notes?q=<%= encodeURIComponent(q || '') %>&limit=<%= limit %>&page=<%= page + 1 %>">다음</a>
+    <% } else { %>
+      <span style="color:#888">다음</span>
+    <% } %>
+  </div>
+</div>
+<%- include('../partials/foot') %>

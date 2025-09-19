@@ -1,0 +1,18 @@
+<%- include('../partials/head') %>
+<h2>메모 수정</h2>
+<% if (typeof error !== 'undefined') { %>
+<p class="error"><%= error %></p>
+<% } %>
+<form action="/notes/<%= note.id %>/edit" method="post">
+  <label
+    >제목
+    <input name="title" value="<%= note.title %>" required />
+  </label>
+  <label
+    >내용
+    <textarea name="body" required><%= note.body %></textarea>
+  </label>
+  <button type="submit">저장</button>
+  <a href="/notes/<%= note.id %>">취소</a>
+</form>
+<%- include('../partials/foot') %>
